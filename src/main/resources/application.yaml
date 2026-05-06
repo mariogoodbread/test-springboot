@@ -1,0 +1,46 @@
+spring:
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: Europe/Rome
+
+  flyway:
+    enabled: false
+
+  application:
+    name: test2
+
+
+  docker:
+    compose:
+      enabled: false
+
+
+  datasource:
+    url: jdbc:postgresql://ep-gentle-credit-am075gom.c-5.us-east-1.aws.neon.tech/neondb?sslmode=require
+    username: ${YOUR_USERNAME}
+    password: ${YOUR_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    #properties:
+      #jakarta.persistence.schema-generation.scripts.action: create
+      #jakarta.persistence.schema-generation.scripts.create-target: schema.sql
+      #jakarta.persistence.schema-generation.create-source: metadata
+
+management:
+  tracing:
+    enabled: true
+    sampling:
+      probability: 1.0   # traccia tutto
+
+logging:
+  level:
+    com.test2: INFO
+  pattern:
+    level: "%5p [${spring.application.name:},traceId=%X{traceId},spanId=%X{spanId}]"
